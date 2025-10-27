@@ -1,0 +1,146 @@
+import React, { useState } from 'react';
+
+// We will create the entire application within this single 'App' component.
+// In a larger application, this form would likely be its own component (e.g., <LoginForm />).
+
+/**
+ * The main application component.
+ * Renders a login form and manages its state.
+ */
+export default function App() {
+  // --- State Management ---
+
+  // useState hook to store the value of the username input
+  const [username, setUsername] = useState('');
+
+  // useState hook to store the value of the password input
+  const [password, setPassword] = useState('');
+
+  // useState hook to store any validation error messages
+  const [error, setError] = useState('');
+
+  // --- Event Handlers ---
+
+  /**
+   * Handles the form submission event.
+   * @param {React.FormEvent<HTMLFormElement>} event - The form submission event object.
+   */
+  const handleSubmit = (event) => {
+    // 1. Prevent the default form behavior (which reloads the page)
+    event.preventDefault();
+
+    // 2. Basic Validation
+    if (!username || !password) {
+      // If either field is empty, set an error message
+      // This message matches your screenshot
+      setError('Please enter both username and password.');
+      return; // Stop further execution
+    }
+
+    // 3. Handle Successful Submission
+    // Clear any previous error messages
+    setError('');
+
+    // Log the data to the console as per the objective
+    console.log('Form Submitted:');
+    console.log('Username:', username);
+    console.log('Password:', password);
+
+    // In a real application, you would now send this data to an API
+    // for authentication. For this task, we just log it.
+  };
+
+  // --- JSX Rendering ---
+
+  return (
+    // Main container to center the form on the page
+    // We'll mimic the styling from your screenshot
+    <div className="flex items-center justify-center min-h-screen bg-gray-50 font-sans">
+      
+      {/* Form Card */}
+      <div className="w-full max-w-sm p-6 bg-white rounded-lg border border-gray-200 shadow-md">
+        
+        {/* Form Title */}
+        <h2 className="text-2xl font-semibold text-center text-gray-800 mb-6">
+          Login
+        </h2>
+        
+        {/* The <form> element wraps our inputs and button.
+          We attach the handleSubmit function to the form's onSubmit event.
+        */}
+        <form className="space-y-4" onSubmit={handleSubmit}>
+          
+          {/* Username Field */}
+          <div>
+            {/* Using placeholder as the primary label, as in your screenshot */}
+            <label 
+              htmlFor="username" 
+              className="sr-only"
+            >
+              Username
+            </label>
+            <input
+              id="username"
+              type="text"
+              placeholder="Username"
+              value={username}
+              // The onChange event updates the 'username' state on every keystroke
+              onChange={(e) => setUsername(e.target.value)}
+              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+          
+          {/* Password Field */}
+          <div>
+            <label 
+              htmlFor="password" 
+              className="sr-only"
+            >
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Password"
+              value={password}
+              // The onChange event updates the 'password' state on every keystroke
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+          
+          {/* Validation Error Message */}
+          {/* This is a conditional render. The <p> tag will only be
+            rendered if the 'error' state variable is not an empty string.
+            This matches the red text in your screenshot.
+          */}
+          {error && (
+            <p className="text-sm font-medium text-center text-red-600">
+              {error}
+            </p>
+          )}
+          
+          {/* Submit Button */}
+          <div>
+            <button
+              type="submit"
+              className="w-full px-4 py-2 font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200"
+            >
+              Login
+            </button>
+          </div>
+          
+        </form>
+
+        {/* This section mimics the black box in your screenshot,
+            showing the credentials you can test with.
+        */}
+        <div className="mt-6 p-4 bg-gray-800 text-white rounded-md">
+            <p className="text-sm">Username: ByteXL</p>
+            <p className="text-sm">Password: 12345</p>
+        </div>
+
+      </div>
+    </div>
+  );
+}
